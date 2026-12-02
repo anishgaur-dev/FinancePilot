@@ -1,0 +1,615 @@
+
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+  position: relative;
+  overflow: hidden;
+  background: #080b16;
+  animation: loginPageFade 0.7s ease both;
+}
+
+.login-decoration {
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: 0.17;
+  pointer-events: none;
+  animation: decorationFloat 8s ease-in-out infinite;
+}
+
+.decoration-one {
+  background: #8b5cf6;
+  top: -180px;
+  left: -120px;
+}
+
+.decoration-two {
+  background: #06b6d4;
+  bottom: -200px;
+  right: -120px;
+  animation-delay: -4s;
+}
+
+/* Login Card */
+
+.login-card {
+  width: 100%;
+  max-width: 440px;
+  position: relative;
+  z-index: 1;
+  background: #111629;
+  border: 1px solid #292f48;
+  border-radius: 22px;
+  padding: 42px;
+  box-shadow: 0 25px 80px #00000055;
+  animation: loginCardEnter 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+/* Brand */
+
+.login-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 45px;
+  animation: loginFadeUp 0.6s ease 0.1s both;
+}
+
+.login-logo {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  color: white;
+  background: linear-gradient(135deg, #8b5cf6, #6041d5);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.login-logo:hover {
+  transform: rotate(-6deg) scale(1.06);
+  box-shadow: 0 8px 25px #8b5cf644;
+}
+
+.login-brand h1 {
+  color: #fff;
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.login-brand h1 span {
+  color: #a78bfa;
+}
+
+/* Heading */
+
+.login-heading {
+  text-align: center;
+  margin-bottom: 32px;
+  animation: loginFadeUp 0.6s ease 0.18s both;
+}
+
+.login-tag {
+  color: #a78bfa;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.login-heading h2 {
+  font-size: 27px;
+  margin: 12px 0 8px;
+  color: #f8fafc;
+}
+
+.login-heading p {
+  color: #929bb5;
+  font-size: 12px;
+}
+
+/* Form */
+
+.login-card form {
+  animation: loginFadeUp 0.6s ease 0.25s both;
+}
+
+.login-field {
+  margin-bottom: 22px;
+}
+
+.login-field label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: #dce2f1;
+  margin-bottom: 9px;
+}
+
+/* Inputs */
+
+.login-input-wrapper {
+  height: 49px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 0 14px;
+  background: #0b1020;
+  border: 1px solid #303750;
+  border-radius: 10px;
+  color: #8993ae;
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s ease,
+    background 0.25s ease;
+}
+
+.login-input-wrapper:hover {
+  border-color: rgba(167, 139, 250, 0.45);
+}
+
+.login-input-wrapper:focus-within {
+  border-color: #8b5cf6;
+  box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.13);
+  transform: translateY(-1px);
+}
+
+.login-input-wrapper input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: white;
+  font-size: 12px;
+}
+
+.login-input-wrapper input::placeholder {
+  color: #68728e;
+}
+
+/* Password Toggle */
+
+.password-toggle {
+  display: grid;
+  place-items: center;
+  background: transparent;
+  border: none;
+  color: #8993ae;
+  cursor: pointer;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.password-toggle:hover {
+  color: #c4b5fd;
+  transform: scale(1.08);
+}
+
+/* Error */
+
+.login-error {
+  background: #451f2c;
+  border: 1px solid #783448;
+  color: #fda4af;
+  border-radius: 9px;
+  padding: 12px;
+  font-size: 11px;
+  margin-bottom: 17px;
+  animation: errorShake 0.35s ease;
+}
+
+/* Sign In Button */
+
+.login-submit {
+  width: 100%;
+  height: 49px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #8b5cf6, #6941db);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    filter 0.25s ease;
+}
+
+.login-submit::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 70%;
+  height: 100%;
+  background: linear-gradient(
+    110deg,
+    transparent,
+    rgba(255, 255, 255, 0.22),
+    transparent
+  );
+  transform: skewX(-20deg);
+  transition: left 0.65s ease;
+}
+
+.login-submit:hover::before {
+  left: 150%;
+}
+
+.login-submit:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 9px 25px #754ce844;
+  filter: brightness(1.06);
+}
+
+.login-submit:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+.login-submit:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* =====================================
+   Demo Account Card
+===================================== */
+
+.demo-account-card {
+  margin-top: 24px;
+  padding: 18px;
+  border: 1px solid rgba(139, 92, 246, 0.28);
+  border-radius: 15px;
+  background: linear-gradient(
+    145deg,
+    rgba(139, 92, 246, 0.1),
+    rgba(11, 16, 32, 0.7)
+  );
+  animation: demoCardReveal 0.7s ease 0.35s both;
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.3s ease;
+}
+
+.demo-account-card:hover {
+  border-color: rgba(167, 139, 250, 0.55);
+  box-shadow: 0 12px 30px rgba(105, 65, 219, 0.12);
+  transform: translateY(-2px);
+}
+
+/* Demo Heading */
+
+.demo-account-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 17px;
+}
+
+.demo-account-icon {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: rgba(139, 92, 246, 0.18);
+  color: #c4b5fd;
+  animation: demoIconFloat 3s ease-in-out infinite;
+}
+
+.demo-account-heading h3 {
+  margin: 0 0 5px;
+  color: #f1f5f9;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.demo-account-heading p {
+  margin: 0;
+  color: #929bb5;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* Credential Rows */
+
+.demo-credential {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 10px;
+  padding: 12px;
+  border: 1px solid #292f48;
+  border-radius: 9px;
+  background: rgba(8, 11, 22, 0.65);
+  transition:
+    border-color 0.25s ease,
+    background 0.25s ease,
+    transform 0.25s ease;
+}
+
+.demo-credential:hover {
+  border-color: rgba(139, 92, 246, 0.45);
+  background: rgba(17, 22, 41, 0.9);
+  transform: translateX(2px);
+}
+
+.demo-credential > div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.demo-credential span {
+  color: #8993ae;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+
+.demo-credential strong {
+  color: #e2e8f0;
+  font-size: 12px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+/* Copy Buttons */
+
+.demo-credential button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex-shrink: 0;
+  padding: 8px 10px;
+  border: 1px solid rgba(139, 92, 246, 0.3);
+  border-radius: 8px;
+  background: rgba(139, 92, 246, 0.12);
+  color: #c4b5fd;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.demo-credential button:hover {
+  background: rgba(139, 92, 246, 0.25);
+  border-color: #8b5cf6;
+  transform: translateY(-1px);
+}
+
+.demo-credential button:active {
+  transform: scale(0.96);
+}
+
+/* Use Demo Account */
+
+.demo-use-button {
+  width: 100%;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin-top: 14px;
+  padding: 11px 15px;
+  border: 1px solid rgba(167, 139, 250, 0.3);
+  border-radius: 9px;
+  background: linear-gradient(
+    135deg,
+    rgba(139, 92, 246, 0.2),
+    rgba(105, 65, 219, 0.16)
+  );
+  color: #ddd6fe;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  transition:
+    background 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s ease;
+}
+
+.demo-use-button svg {
+  transition: transform 0.25s ease;
+}
+
+.demo-use-button:hover {
+  background: linear-gradient(
+    135deg,
+    rgba(139, 92, 246, 0.35),
+    rgba(105, 65, 219, 0.3)
+  );
+  box-shadow: 0 7px 20px rgba(105, 65, 219, 0.18);
+  transform: translateY(-2px);
+}
+
+.demo-use-button:hover svg {
+  transform: translateX(4px);
+}
+
+.demo-use-button:active {
+  transform: scale(0.985);
+}
+
+/* Demo Disclaimer */
+
+.demo-account-note {
+  margin: 11px 0 0;
+  color: #68728e;
+  font-size: 10px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+/* Footer */
+
+.login-footer {
+  text-align: center;
+  margin-top: 30px;
+  color: #8993ae;
+  font-size: 10px;
+  line-height: 1.8;
+  animation: loginFadeUp 0.6s ease 0.5s both;
+}
+
+.login-footer p {
+  margin-top: 8px;
+  color: #606b86;
+}
+
+/* =====================================
+   Animations
+===================================== */
+
+@keyframes loginPageFade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes loginCardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(28px) scale(0.985);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes loginFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes demoCardReveal {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes demoIconFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes decorationFloat {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+
+  50% {
+    transform: translate(18px, 22px);
+  }
+}
+
+@keyframes errorShake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  25% {
+    transform: translateX(-4px);
+  }
+
+  75% {
+    transform: translateX(4px);
+  }
+}
+
+/* =====================================
+   Responsive Design
+===================================== */
+
+@media (max-width: 480px) {
+  .login-card {
+    padding: 30px 22px;
+  }
+
+  .demo-account-card {
+    padding: 14px;
+  }
+
+  .demo-credential {
+    padding: 10px;
+  }
+
+  .demo-credential strong {
+    font-size: 11px;
+  }
+}
+
+/* Respect reduced-motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .login-page,
+  .login-card,
+  .login-brand,
+  .login-heading,
+  .login-card form,
+  .demo-account-card,
+  .demo-account-icon,
+  .login-footer,
+  .login-decoration {
+    animation: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
